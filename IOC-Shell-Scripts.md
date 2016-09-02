@@ -18,6 +18,19 @@ This means that something like setting up the autosave module to properly run au
     iocshLoad("$(AUTOSAVE)/iocsh/autosave_settings.iocsh", "PREFIX=xxx:, SAVE_PATH=$(TOP)/iocBoot/$(IOC)"
     iocshLoad("$(AUTOSAVE)/iocsh/autosaveBuild.iocsh", "PREFIX=xxx:"
 
+###What If I Only Have Base 3.14 (or earlier)?
+You still have the capability of using most of these scripts. Some of the scripts will use either `iocshLoad` or `iocshRun` which means that they won't work under versions before 3.15, however any of the other ones can be run by using `epicsEnvSet` to set permanent environment variables rather than temporary ones. So, instead of a line like this:
+
+    iocshLoad("script.iocsh", "PARAM1=Hello, PARAM2=World")
+
+You'd end up with the following:
+
+    epicsEnvSet("PARAM1", "Hello")
+    epicsEnvSet("PARAM2", "World")
+    iocsh("script.iocsh")
+
+But, because the environment variables are permanent, you should be careful and set all parameters that a script uses. You don't want to accidentally have a value from a previous call to the script bleed over because you forgot to set the variable to a new value.
+
 ***
 
 ##Best Practices
