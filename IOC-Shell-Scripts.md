@@ -53,6 +53,15 @@ Just remember that the default must be set on any instance of the macro. If you 
 
 However be careful to use an environment variable name that is less than likely to be being used by the user themselves. You don't want to accidentally change an environment variable that they are using.
 
+###Common Parameter Names
+Every device is going to have a slate of different parameters that need to be set for it to work. However, take a moment when writing any scripts to see if any of your parameters are similar to other scripts and try to use the same names to describe those parameters. Some common ones:
+
+PREFIX - IOC Prefix, usually $(P) in databases  
+INSTANCE - Device instance prefix, usually $(R), $(Q), or $(N) in databases  
+PORT - Asyn communication port name  
+M_XYZ - The name of a motor, XYZ would either be an axis, a rotation, or a number depending on how the device works.
+
+
 ***
 
 ##Tips and Tricks
