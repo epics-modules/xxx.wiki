@@ -91,10 +91,10 @@ Certain devices have an initialization command that needs to be run that specifi
 
 It would be nice for the user of a script not to have to remember to call a device's initialization function before running said device's script, however you can't just put the call into your script normally, because then it would be run a second time if the user runs the script to configure a second device. The macro system luckily does allow for a way to make sure that a certain line of code is only ever run a single time by defining a macro to have the comment character as it's value:
 
-    $(DEVICE_INIT_COMPLETE="") function_to_run_once()
+    $(MYDEVICE_INIT_COMPLETE="") function_to_run_once()
     
     function_to_run_every_time()
     
-    epicsEnvSet("DEVICE_INIT_COMPLETE", "#")
+    epicsEnvSet("MYDEVICE_INIT_COMPLETE", "#")
 
-The first time the IOC shell reaches these lines, the macro $(DEVICE_INIT_COMPLETE) isn't defined yet and defaults to nothing, allowing the function to run. However, during any subsequent runs of those lines $(DEVICE_INIT_COMPLETE) gets replaced with the comment character `#` and the IOC shell ignores it, meaning that only `function_to_run_every_time` is run.
+The first time the IOC shell reaches these lines, the macro `$(MYDEVICE_INIT_COMPLETE)` isn't defined yet and defaults to nothing, allowing the function to run. However, during any subsequent runs of those lines `$(MYDEVICE_INIT_COMPLETE)` gets replaced with the comment character `#` and the IOC shell ignores it, meaning that only `function_to_run_every_time` is run. Be sure to use some device-specific macro name instead of `MYDEVICE`.
